@@ -1,15 +1,8 @@
-# Write your MySQL query statement below
-select e.employee_id 
-from employees e
-left join salaries s
-on e.employee_id=s.employee_id
-where s.employee_id is null
-
+select employee_id 
+from employees
+where employee_id not in (select employee_id from salaries)
 union
-
-select s.employee_id
-from salaries s
-left join employees e
-on s.employee_id=e.employee_id
-where e.employee_id is null
-order by employee_id asc;
+select employee_id
+from salaries
+where employee_id not in( select employee_id from employees)
+order by employee_id;
