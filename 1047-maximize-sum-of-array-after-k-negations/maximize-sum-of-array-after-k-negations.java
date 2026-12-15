@@ -1,16 +1,22 @@
 class Solution {
     public int largestSumAfterKNegations(int[] nums, int k) {
-        int n=nums.length;
         Arrays.sort(nums);
-        for(int i=0;i<n&&k>0&&nums[i]<0;i++,k--){
-            nums[i]=-nums[i];
-        }
-        int min=nums[0];
+        int n=nums.length;
         int sum=0;
-        for(int  num:nums){
-            sum+=num;
-            min=Math.min(min,num);
+        int minn=Integer.MAX_VALUE;
+        for(int i=0;i<n;i++){
+            if(nums[i]<0&& k>0){
+                nums[i]=-nums[i];
+                k--;
+            }
         }
-        return k%2==0 ? sum:sum-2*min;
+        for(int i=0;i<n;i++){
+            sum+=nums[i];
+            minn=Math.min(minn,nums[i]);
+        }
+        if(k%2==1){
+            sum=sum-2*minn;
+        }
+        return sum;
     }
 }
