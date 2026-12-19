@@ -9,10 +9,10 @@ class Solution {
                 st.push(ch);
             }
         }
-        String res="";
+        StringBuilder res= new StringBuilder();
         for(char ch:st){
-            res+=ch;
+            res.append(ch);
         }
-        return res;
+        return res.toString();
     }
 }
