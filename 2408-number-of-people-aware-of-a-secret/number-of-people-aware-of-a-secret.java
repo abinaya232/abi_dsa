@@ -1,0 +1,17 @@
+class Solution {
+    public int peopleAwareOfSecret(int n, int delay, int forget) {
+        int mod = 1000000007;
+        long dp[] = new long[n + 1];
+        dp[1] = 1;
+        for (int i = 1; i <= n; i++) {
+            for (int j = i + delay; j < i + forget && j <= n; j++) {
+                dp[j] = (dp[j] + dp[i]) % mod;
+            }
+        }
+        long ans = 0;
+        for (int i = Math.max(1, n - forget + 1); i <= n; i++) {
+            ans = (ans + dp[i]) % mod;
+        }
+        return (int)ans;
+    }
+}
