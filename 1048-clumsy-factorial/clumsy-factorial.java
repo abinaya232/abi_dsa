@@ -1,34 +1,27 @@
 class Solution {
     public int clumsy(int n) {
-        Stack<Integer> st = new Stack<>();
+        Stack<Integer>st= new Stack<>();
+        int op=0;
         st.push(n);
-
-        int op = 0;
-
-        for(int i = n - 1; i >= 1; i--) {
-
-            if(op % 4 == 0) {
-                st.push(st.pop() * i);
+        for(int i=n-1;i>=1;i--){
+            if(op%4==0){
+                st.push(st.pop()*i);
             }
-            else if(op % 4 == 1) {
-                st.push(st.pop() / i);
+            else if(op%4==1){
+                st.push(st.pop()/i);
             }
-            else if(op % 4 == 2) {
+            else if(op%4==2){
                 st.push(i);
             }
-            else {
+            else{
                 st.push(-i);
             }
-
             op++;
         }
-
-        int sum = 0;
-
-        while(!st.isEmpty()) {
-            sum += st.pop();
+        int sum=0;
+        while(!st.isEmpty()){
+            sum+=st.pop();
         }
-
         return sum;
     }
 }
